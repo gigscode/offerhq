@@ -1,6 +1,6 @@
 import { createHmac, createHash, timingSafeEqual } from 'node:crypto'
 
-export const adminSessionCookie = '20ctos-admin-session'
+export const adminSessionCookie = 'offers-admin-session'
 export const adminSessionMaxAge = 60 * 60 * 8
 
 export function isAdminAuthConfigured() {

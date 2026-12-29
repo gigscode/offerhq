@@ -26,6 +26,6 @@ Without an offer, you only get paid when someone remembers you. And you only get
 
 ## About Olajide
 
-I am Olajide Igbalaye. I am a developer and designer. I have built over 100 products, and many of them never sold. I did not know how to find the person with the problem, or how to say it clearly. I learned that the hard way. Now I help skilled people build the page, the offer and the plan.
+I am Olajide Igbalaye. I am a developer and designer. Over 25 years I have built more than 100 tech products, and many of them never sold. I did not know how to find the person with the problem, or how to say it clearly. I learned that the hard way. For more than a decade I have also coached and counseled people through stuck seasons. Now I help skilled people build the page, the offer and the plan.
 
 You can see more of my work at [jdev-live.vercel.app](https://jdev-live.vercel.app/).

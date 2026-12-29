@@ -42,7 +42,8 @@ const questions = [
   },
   {
     question: 'Can I fill it on my phone?',
-    answer: 'Some phone PDF viewers cannot type into fields. Print it, or open it on a laptop.',
+    answer:
+      'Some phone PDF viewers cannot type into fields. You can start right away using the 5-minute mobile summary on the download screen, and open the full 27-page workbook on a laptop or print it when you are ready.',
   },
 ]
 
@@ -54,6 +55,17 @@ function isValidEmail(email: string) {
 function track(event: string) {
   window.dispatchEvent(new CustomEvent('campaign-event', { detail: { event } }))
 }
+
+// TODO: set NEXT_PUBLIC_WHATSAPP_NUMBER to switch on the WhatsApp audit-call button.
+// Use digits only, international format, no plus sign or spaces (e.g. 2348012345678).
+// Add it to .env.local for local runs, and to the Vercel project env vars for production.
+// Until it is set, the WhatsApp button is hidden and only the LinkedIn link is shown.
+const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, '')
+const whatsappAuditHref = whatsappNumber
+  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+      'Hi Olajide, I just downloaded the workbook and would like details on the 90-Minute Audit Call.',
+    )}`
+  : ''
 
 export default function CampaignPage() {
   const [firstName, setFirstName] = useState('')
@@ -265,10 +277,51 @@ export default function CampaignPage() {
                     </button>
                   </div>
                 </div>
-                <p className="workbook-phone-tip">
-                  On a phone? Some phone PDF viewers cannot type into fields. Copy the link to open on a laptop, or
-                  print it.
-                </p>
+                <div className="workbook-quickstart">
+                  <span className="small-label">START RIGHT HERE ON YOUR PHONE (5-MINUTE VERSION)</span>
+                  <h3>You cannot always type into a PDF on a phone. You can still start now.</h3>
+                  <div className="quickstart-formula">
+                    <span>THE 1-SENTENCE OFFER FORMULA</span>
+                    <p>I help [specific person] get [clear result] in [set time] for [clear price].</p>
+                  </div>
+                  <p className="quickstart-reminder">
+                    Write a rough version in your phone notes first, then read it to a friend who does not do your kind
+                    of work. If they immediately understand what you sell, you are ready for the full 27-page workbook.
+                  </p>
+                </div>
+                <div className="workbook-audit-card">
+                  <span className="small-label">WHEN YOU ARE READY FOR HELP</span>
+                  <h3>Want a second pair of eyes while you build your offer?</h3>
+                  <p>
+                    If you download the workbook and still feel stuck on pricing, explaining what you do clearly, or
+                    turning WhatsApp messages into paid clients, we can build it together in one sitting. I run a
+                    focused 90-Minute Offer &amp; Sales System Audit for skilled professionals and builders. We sharpen
+                    your one-page offer, map out your simple landing page, and set up a calm way to follow up with
+                    buyers.
+                  </p>
+                  <div className="audit-actions">
+                    {whatsappAuditHref && (
+                      <a
+                        className="button button-dark"
+                        href={whatsappAuditHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={() => track('Audit WhatsApp opened')}
+                      >
+                        Ask about the 90-Minute Audit on WhatsApp <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    )}
+                    <a
+                      className="text-link audit-linkedin-link"
+                      href="https://www.linkedin.com/in/olajide-igbalaye/"
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => track('Audit LinkedIn opened')}
+                    >
+                      Or message Olajide on LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate>
@@ -449,11 +502,14 @@ export default function CampaignPage() {
               I learned how offers work <em>the hard way.</em>
             </h2>
             <p>
-              I am Olajide. I am a developer and designer. I have built over 100 products, and many of them never sold. I
-              did not know how to find the person with the problem, or how to say it clearly. I learned that the hard
-              way.
+              I am Olajide. I am a developer and designer. Over 25 years I have built more than 100 tech products, and
+              many of them never sold. I did not know how to find the person with the problem, or how to say it
+              clearly. I learned that the hard way.
             </p>
-            <p>Now I help skilled people build the page, the offer and the plan.</p>
+            <p>
+              For more than a decade I have also coached and counseled people through stuck seasons. That is the work
+              I bring to this: now I help skilled people build the page, the offer and the plan.
+            </p>
             <div className="about-links">
               <a
                 href="https://www.linkedin.com/in/olajide-igbalaye/"

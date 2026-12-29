@@ -1,6 +1,6 @@
 # Database schema
 
-The `public` schema contains `workbook_downloads` for the current workbook page, alongside the legacy `conversation_submissions` table from the closed 20 Conversations campaign. Row-level security (RLS) is enabled on both tables.
+The `public` schema contains `workbook_downloads` for the workbook offer page. A legacy `conversation_submissions` table from the previous campaign also remains. Row-level security (RLS) is enabled on both tables.
 
 ## `public.workbook_downloads`
 
