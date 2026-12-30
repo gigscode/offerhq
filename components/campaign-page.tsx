@@ -78,6 +78,7 @@ export default function CampaignPage() {
   const [copiedLink, setCopiedLink] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const firstNameInputRef = useRef<HTMLInputElement>(null)
+  const submittedEmailRef = useRef<string>('')
 
   function focusForm() {
     setMenuOpen(false)
@@ -103,6 +104,14 @@ export default function CampaignPage() {
     }
     if (!isValidEmail(trimmedEmail)) {
       setError('Please enter a valid email address.')
+      return
+    }
+
+    if (
+      submittedEmailRef.current &&
+      trimmedEmail.toLowerCase() === submittedEmailRef.current
+    ) {
+      setError('We already have this email on file. Your download link is ready above.')
       return
     }
 
@@ -151,6 +160,7 @@ export default function CampaignPage() {
 
       setAlreadyRequested(wasExisting)
       setDownloadUrl(returnedUrl)
+      submittedEmailRef.current = trimmedEmail.toLowerCase()
       track('Workbook unlocked')
     } catch (submitError) {
       setError(
@@ -247,13 +257,21 @@ export default function CampaignPage() {
                 <div className="success-icon">
                   <Check size={20} aria-hidden="true" />
                 </div>
-                <span className="small-label">INSTANT DOWNLOAD READY</span>
-                <h2>Your workbook is ready.</h2>
-                <p>
-                  {alreadyRequested
-                    ? 'We already had your email on file. You can download your copy below.'
-                    : 'Your details are saved. Download your copy below.'}
-                </p>
+                {alreadyRequested ? (
+                  <>
+                    <span className="small-label">ALREADY ON FILE</span>
+                    <h2>You have been here before.</h2>
+                    <p className="workbook-duplicate-note">
+                      This email is already in our records. No problem at all. Your download link is ready below.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <span className="small-label">INSTANT DOWNLOAD READY</span>
+                    <h2>Your workbook is ready.</h2>
+                    <p>Your details are saved. Download your copy below.</p>
+                  </>
+                )}
                 <div className="workbook-download-actions">
                   <a
                     className="button button-dark"

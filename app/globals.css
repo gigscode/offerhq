@@ -66,6 +66,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .workbook-privacy-footnote svg { flex: 0 0 auto; color: #305b7e; }
 .workbook-success h2 { margin: 10px 0 10px; font-size: 28px; font-weight: 500; letter-spacing: -.6px; }
 .workbook-success > p { margin: 0 0 20px; color: #55535c; font-size: 16px; line-height: 1.6; }
+.workbook-duplicate-note { margin: 0 0 20px; padding: 10px 12px; border-left: 3px solid #305b7e; background: #edf3f7; color: #1e3653; font-size: 15px; line-height: 1.6; }
 .workbook-download-actions { display: flex; flex-direction: column; gap: 14px; }
 .workbook-download-actions .button { width: 100%; min-height: 50px; font-size: 16px; }
 .workbook-secondary-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
