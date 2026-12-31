@@ -312,46 +312,44 @@ export default function CampaignPage() {
                   </p>
                 </div>
                 <div className="workbook-audit-card">
-                  <span className="small-label">WHEN YOU ARE READY FOR HELP</span>
-                  <h3>Want a second pair of eyes while you build your offer?</h3>
+                  <span className="small-label">WANT DIRECT HELP?</span>
+                  <h3>Build your offer with Olajide.</h3>
                   <p>
-                    If you download the workbook and still feel stuck on pricing, explaining what you do clearly, or
-                    turning WhatsApp messages into paid clients, we can build it together in one sitting. I run a
-                    focused 90-Minute Offer &amp; Sales System Audit for skilled professionals and builders. We sharpen
-                    your one-page offer, map out your simple landing page, and set up a calm way to follow up with
-                    buyers.
+                    If you work through the workbook and still feel stuck — on pricing, on how to describe what you do,
+                    on turning conversations into paying clients — there is a 7 to 14-day engagement where we build
+                    your offer together, 1-on-1.
                   </p>
                   <div className="audit-actions">
+                    <a
+                      className="button button-dark"
+                      href="#sprint"
+                      onClick={() => track('Sprint from download clicked')}
+                    >
+                      See the Offer Development Sprint <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
                     {whatsappAuditHref && (
                       <a
-                        className="button button-dark"
+                        className="text-link audit-linkedin-link"
                         href={whatsappAuditHref}
                         target="_blank"
                         rel="noreferrer"
                         onClick={() => track('Audit WhatsApp opened')}
                       >
-                        Ask about the 90-Minute Audit on WhatsApp <ArrowUpRight size={15} aria-hidden="true" />
+                        Quick question? Message on WhatsApp <ArrowUpRight size={14} aria-hidden="true" />
                       </a>
                     )}
-                    <a
-                      className="text-link audit-linkedin-link"
-                      href="https://www.linkedin.com/in/olajide-igbalaye/"
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={() => track('Audit LinkedIn opened')}
-                    >
-                      Or message Olajide on LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
-                    </a>
+                    {!whatsappAuditHref && (
+                      <a
+                        className="text-link audit-linkedin-link"
+                        href="https://www.linkedin.com/in/olajide-igbalaye/"
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={() => track('Audit LinkedIn opened')}
+                      >
+                        Or message Olajide on LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
-                </div>
-                <div className="workbook-sprint-nudge">
-                  <span className="small-label">WANT THE FULL DONE-WITH-YOU SERVICE?</span>
-                  <p>
-                    If you would rather build your offer with direct help, Olajide runs a 7 to 14-day Offer Development Sprint for skilled professionals.
-                  </p>
-                  <a href="#sprint" className="text-link" onClick={() => track('Sprint nudge clicked')}>
-                    See the Offer Development Sprint <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
                 </div>
               </div>
             ) : (
@@ -493,30 +491,9 @@ export default function CampaignPage() {
 
       <CaseStudySection />
 
-      <section className="fit section-pad" id="who" aria-labelledby="fit-title">
-        <div className="section-kicker">
-          WHO THIS IS FOR <span>05 / 06</span>
-        </div>
-        <div className="fit-header">
-          <h2 id="fit-title">Is this right for where you are?</h2>
-        </div>
-        <div className="fit-grid">
-          <article className="fit-card fit-card-yes">
-            <span className="small-label">FOR YOU IF</span>
-            <p>
-              Someone already pays you for what you know, and you want it to pay you more than your time.
-            </p>
-          </article>
-          <article className="fit-card fit-card-no">
-            <span className="small-label">NOT FOR YOU IF</span>
-            <p>You want a shortcut, a get-rich plan, or you have no skill people pay for yet.</p>
-          </article>
-        </div>
-      </section>
-
       <section className="about-workbook section-pad" id="about" aria-labelledby="about-title">
         <div className="section-kicker">
-          ABOUT <span>06 / 06</span>
+          ABOUT <span>05 / 05</span>
         </div>
         <div className="about-workbook-grid">
           <figure className="about-portrait">
