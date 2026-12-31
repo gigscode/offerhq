@@ -25,7 +25,7 @@ export default async function AdminLoginPage() {
         </div>
         <p className="admin-eyebrow">PRIVATE WORKSPACE</p>
         <h1 id="admin-login-title">Welcome back.</h1>
-        <p className="admin-login-copy">Sign in to review workbook downloads and email update preferences.</p>
+        <p className="admin-login-copy">Sign in to review workbook downloads, applications, and clients.</p>
         <AdminLoginForm />
       </section>
       <p className="admin-login-footnote">Downloads are private and only available to the administrator.</p>

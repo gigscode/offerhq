@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { ArrowRight, ArrowUp, ArrowUpRight, Check, CircleCheck, Copy, Download, ExternalLink, LockKeyhole } from 'lucide-react'
 import CaseStudySection from './case-study-section'
+import SprintSection from './sprint-section'
 
 const workbookItems = [
   'A list of proof that people already pay for your skill',
@@ -221,6 +222,9 @@ export default function CampaignPage() {
           <a href="#questions" onClick={() => setMenuOpen(false)}>
             Questions
           </a>
+          <a href="#sprint" onClick={() => setMenuOpen(false)}>
+            Work with Olajide
+          </a>
           <button className="nav-cta" type="button" onClick={focusForm}>
             Get the workbook <ArrowUpRight size={15} aria-hidden="true" />
           </button>
@@ -339,6 +343,15 @@ export default function CampaignPage() {
                       Or message Olajide on LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
                     </a>
                   </div>
+                </div>
+                <div className="workbook-sprint-nudge">
+                  <span className="small-label">WANT THE FULL DONE-WITH-YOU SERVICE?</span>
+                  <p>
+                    If you would rather build your offer with direct help, Olajide runs a 7 to 14-day Offer Development Sprint for skilled professionals.
+                  </p>
+                  <a href="#sprint" className="text-link" onClick={() => track('Sprint nudge clicked')}>
+                    See the Offer Development Sprint <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             ) : (
@@ -562,6 +575,8 @@ export default function CampaignPage() {
         </div>
       </section>
 
+      <SprintSection />
+
       <section className="closing page-pad">
         <div className="closing-mark">
           FREE 27-PAGE WORKBOOK <span>→</span>
@@ -589,6 +604,9 @@ export default function CampaignPage() {
           </a>
           <a href="https://jdev-live.vercel.app/" target="_blank" rel="noreferrer">
             My work <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+          <a href="/apply">
+            Apply for the Sprint <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </div>
         <span className="copyright">© {new Date().getFullYear()} OLAJIDE IGBALAYE</span>
