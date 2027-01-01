@@ -664,3 +664,6 @@ em { color: #6e3115; font-weight: 400; }
   .how-steps-five { grid-template-columns: 1fr; }
   .how-steps-five .how-step:nth-child(5) { grid-column: auto; }
 }
+
+/* Workbook form card description */
+.workbook-card-desc { margin: 4px 0 20px; color: #55535c; font-size: 14px; line-height: 1.6; font-weight: 400; }

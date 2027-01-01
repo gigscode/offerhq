@@ -48,6 +48,11 @@ const questions = [
       'Yes. Enter your first name and email to unlock the instant download right on this page. I will only send you email updates if you tick the optional box on the form.',
   },
   {
+    question: 'Do I need existing paying clients to use this?',
+    answer:
+      'Not necessarily. The workbook is most useful when you have some experience, a skill, or evidence that people value what you do — even if that is just referrals, unpaid work people found genuinely helpful, or a job where others rely on your judgement. If you have no marketable experience yet, this is probably not the right starting point.',
+  },
+  {
     question: 'Do I need AI?',
     answer: 'No. The workbook shows where AI saves you time and where it should not be trusted.',
   },
@@ -248,10 +253,10 @@ export default function CampaignPage() {
               <span className="eyebrow-dot" /> OLAJIDE IGBALAYE <span className="eyebrow-divider">/</span> FREE WORKBOOK
             </div>
             <h1>
-              People already pay for what you can do. <span>Now build the offer.</span>
+              Your skills are valuable. <span>Help people understand how.</span>
             </h1>
             <p className="hero-intro">
-              You may have one strong skill, several complementary abilities, or years of experience across different fields. This workbook helps you see where your capabilities create value and turn them into clear offers that the right customers can recognise and buy.
+              You may have one strong skill, several complementary abilities, or years of experience across different fields. OfferHQ helps you understand where your capabilities create value and package them into clear offers the right customers can recognise and buy.
             </p>
             <div className="availability">
               <span className="availability-mark">
@@ -366,6 +371,7 @@ export default function CampaignPage() {
                 <div className="workbook-card-header">
                   <span className="small-label">FREE 27-PAGE WORKBOOK</span>
                   <h2>Get the workbook</h2>
+                  <p className="workbook-card-desc">A practical, fillable workbook to help you interpret your skills and experience, identify the people who need them, and develop an offer you can confidently present.</p>
                 </div>
 
                 <label className="workbook-field" htmlFor="workbook-first-name">
@@ -528,7 +534,7 @@ export default function CampaignPage() {
             </p>
             <p>
               For more than a decade I have also coached and counseled people through stuck seasons. That is the work
-              I bring to this: now I help skilled people build the page, the offer and the plan.
+              I bring to this: now I help skilled people identify what they have, find the right customers, and package their work into clear commercial offers.
             </p>
             <div className="about-links">
               <a

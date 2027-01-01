@@ -31,7 +31,7 @@ const processSteps = [
   {
     number: '04',
     title: 'We build your offer together',
-    description: '7 to 14 days, 1-on-1, done with you. We work through your skill, your customer, and your positioning.',
+    description: '7 to 14 days, 1-on-1, done with you. We work through your capabilities, your customer, and how to position and package what you do.',
   },
   {
     number: '05',
@@ -42,8 +42,12 @@ const processSteps = [
 
 const faqItems = [
   {
+    q: 'Does this work if I have multiple skills or several possible offers?',
+    a: 'Yes. The Sprint is designed for exactly that situation. We work out which capabilities are most relevant to which customers, whether they combine into one offer or sit better as separate services, and how to present whatever we develop clearly.',
+  },
+  {
     q: 'What is not included?',
-    a: 'Website development, branding, advertising, automation, and other implementation work are separate services. The Sprint focuses entirely on defining and packaging your offer.',
+    a: 'Website development, branding, advertising, automation and other implementation work are separate services. The Sprint focuses entirely on defining and packaging your offer. Implementation work is scoped and quoted separately.',
   },
   {
     q: 'What if I am not satisfied?',
@@ -71,10 +75,10 @@ export default function SprintSection() {
 
       <div className="sprint-intro">
         <h2 id="sprint-title">
-          Stop explaining your skill. <em>Start selling your offer.</em>
+          Your capabilities deserve a clear commercial shape.
         </h2>
         <p className="sprint-lead">
-          A 7 to 14-day, 1-on-1 engagement for skilled professionals who already have paying clients but cannot clearly articulate what they offer or charge properly for it.
+          A 7 to 14-day, 1-on-1 engagement for skilled professionals who have real experience and evidence of demand but struggle to package what they offer into something customers can clearly understand and buy.
         </p>
         <a className="button button-dark sprint-cta" href="/apply">
           Apply now <ArrowUpRight size={16} aria-hidden="true" />

@@ -43,7 +43,7 @@ export default function CaseStudySection() {
         ))}
       </div>
       <div className="case-study-footer">
-        <p>The same first step is available to you: work out what you have, who needs it, and how to package it clearly.</p>
+        <p>The same process applies whether you have one capability to package or several to combine into a single coherent offer.</p>
         <a href="#workbook-form">
           Get the free workbook <ArrowUp size={15} aria-hidden="true" />
         </a>
