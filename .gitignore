@@ -26,3 +26,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# internal — not for public repos
+AGENTS.md
+schema.md
+supabase/
+.github/
