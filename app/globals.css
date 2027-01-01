@@ -650,3 +650,17 @@ em { color: #6e3115; font-weight: 400; }
   .admin-app-actions { flex-direction: column; align-items: stretch; }
   .admin-app-action-buttons { flex-wrap: wrap; }
 }
+
+/* ─── Process section (5-step, word labels) ─────────────────────────────── */
+.how-steps-five { grid-template-columns: repeat(5, 1fr); }
+.how-step-word-label { font-size: 9px; letter-spacing: 1.4px; font-weight: 800; color: #6e3115; text-transform: uppercase; }
+.how-subhead { max-width: 640px; margin: 14px 0 0; color: #55535c; font-size: 17px; line-height: 1.65; }
+
+@media (max-width: 1024px) {
+  .how-steps-five { grid-template-columns: repeat(2, 1fr); }
+  .how-steps-five .how-step:nth-child(5) { grid-column: 1 / -1; border-top: 1px solid #e8e7e3; border-left: 0; padding-left: 0; }
+}
+@media (max-width: 640px) {
+  .how-steps-five { grid-template-columns: 1fr; }
+  .how-steps-five .how-step:nth-child(5) { grid-column: auto; }
+}

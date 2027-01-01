@@ -3,18 +3,18 @@ import { ArrowUp } from 'lucide-react'
 const highlights = [
   {
     number: '01',
-    title: 'Proof she already had',
-    description: 'Years on payroll and paying side clients who already trusted her work.',
+    title: 'More than one capability',
+    description: 'Years of accounting work, side clients who trusted her, and a natural ability to explain complex financial ideas to non-accountants.',
   },
   {
     number: '02',
-    title: 'What was missing',
-    description: 'Her skill was never the problem. Her offer was missing.',
+    title: 'No offer to show for it',
+    description: 'The combination of skills was there. What was missing was a clear offer — who it was for, what problem it solved, and what the client would receive.',
   },
   {
     number: '03',
-    title: 'What we are building',
-    description: 'A full system: a page, videos and ads, so new students can find her.',
+    title: 'One integrated solution',
+    description: 'The offer we built brought her capabilities together into a single financial management service for small businesses. Not three separate services — one coherent thing a client could understand and buy.',
   },
 ]
 
@@ -22,16 +22,15 @@ export default function CaseStudySection() {
   return (
     <section className="case-study section-pad" id="example" aria-labelledby="case-study-title">
       <div className="section-kicker">
-        A REAL EXAMPLE <span>04 / 06</span>
+        A REAL EXAMPLE <span>04 / 05</span>
       </div>
       <div className="case-study-intro">
         <div>
           <p className="case-study-label">ANONYMIZED CLIENT STORY</p>
-          <h2 id="case-study-title">Her skill was never the problem. Her offer was missing.</h2>
+          <h2 id="case-study-title">Her capabilities were there. The offer was not.</h2>
         </div>
         <p className="case-study-summary">
-          An accountant has been on payroll for years. She is good, she is tired of her job, and she already has paying
-          side clients. We are building her a full system: a page, videos and ads, so new students can find her.
+          An accountant with years on payroll, paying side clients, and a real ability to teach financial concepts to small business owners. Three complementary capabilities — and no offer that brought them together into something a customer could buy.
         </p>
       </div>
       <div className="case-study-steps">
@@ -44,7 +43,7 @@ export default function CaseStudySection() {
         ))}
       </div>
       <div className="case-study-footer">
-        <p>Start with the same first step: turn your proof into a one-page offer.</p>
+        <p>The same first step is available to you: work out what you have, who needs it, and how to package it clearly.</p>
         <a href="#workbook-form">
           Get the free workbook <ArrowUp size={15} aria-hidden="true" />
         </a>

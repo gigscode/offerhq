@@ -6,28 +6,38 @@ import CaseStudySection from './case-study-section'
 import SprintSection from './sprint-section'
 
 const workbookItems = [
-  'A list of proof that people already pay for your skill',
-  'A clear picture of where you want to be in twelve months',
-  'Five principles that fix the five ways skilled people stay stuck',
-  'A one-page offer a stranger can understand',
-  'A 14-day plan to your first paying person',
+  'A clear picture of what you can do and where it already creates value for others',
+  'An honest view of where you want to be in twelve months',
+  'Five principles that help you turn capabilities into commercial offers',
+  'A one-page offer built around a real customer and a problem they want solved',
+  'A 14-day plan to put your offer in front of the right people',
 ]
 
 const howItWorksSteps = [
   {
-    number: '01',
-    title: 'Download it. It is 27 pages.',
-    description: 'Open it on a laptop or print a copy so you have room to think and write.',
+    number: 'UNDERSTAND',
+    title: 'See what you actually have.',
+    description: 'Map your skills, experience, and the evidence that people already trust what you do. Many people underestimate this step — and undervalue themselves because of it.',
   },
   {
-    number: '02',
-    title: 'Do one part per sitting.',
-    description: 'Give each part 60 to 90 minutes. Every exercise has an example underneath to guide you.',
+    number: 'CONNECT',
+    title: 'Find out how your capabilities fit together.',
+    description: 'Sometimes one skill becomes the offer. Sometimes three or four work together to solve a bigger problem better than any single one could. The workbook helps you see both.',
   },
   {
-    number: '03',
-    title: 'Send your message to five people who already trust you.',
-    description: 'Test your one-page offer in the real world instead of guessing in private.',
+    number: 'POSITION',
+    title: 'Identify the right customer and the real problem.',
+    description: 'An offer is only as clear as the person it is for and the problem it solves. You work out who that is and what they are actually trying to achieve.',
+  },
+  {
+    number: 'PACKAGE',
+    title: 'Define what you offer and what it costs.',
+    description: 'Scope, deliverables, price, and the value the customer receives. This is where your capabilities stop being a CV and start being something a customer can buy.',
+  },
+  {
+    number: 'TEST',
+    title: 'Put it in front of real people.',
+    description: 'Send your one-page offer to five people who already trust you. Real feedback is faster and more useful than perfecting it in private.',
   },
 ]
 
@@ -238,11 +248,10 @@ export default function CampaignPage() {
               <span className="eyebrow-dot" /> OLAJIDE IGBALAYE <span className="eyebrow-divider">/</span> FREE WORKBOOK
             </div>
             <h1>
-              People already pay for your skill. <span>Now build the offer.</span>
+              People already pay for what you can do. <span>Now build the offer.</span>
             </h1>
             <p className="hero-intro">
-              A free workbook for skilled people who want to turn what they know into a paid program. Fillable, with an
-              example under every exercise.
+              You may have one strong skill, several complementary abilities, or years of experience across different fields. This workbook helps you see where your capabilities create value and turn them into clear offers that the right customers can recognise and buy.
             </p>
             <div className="availability">
               <span className="availability-mark">
@@ -428,20 +437,22 @@ export default function CampaignPage() {
 
       <section className="problem section-pad" id="problem" aria-labelledby="problem-title">
         <div className="section-kicker">
-          THE PROBLEM YOU MAY NOT SEE <span>01 / 06</span>
+          THE PROBLEM YOU MAY NOT SEE <span>01 / 05</span>
         </div>
         <div className="problem-grid">
           <h2 id="problem-title">
-            That is proof. <em>It is not an offer.</em>
+            The work exists. <em>The offer does not.</em>
           </h2>
           <div className="problem-copy">
             <p>
-              You are good at what you do. Maybe you have a job. Maybe you do side work. Someone has already paid you
-              for your help.
+              You are good at what you do. People come to you. Some of them pay you. But most of your work comes through people who already know you, and when it stops, so does the income.
             </p>
-            <p className="problem-highlight">That is proof. It is not an offer.</p>
+            <p className="problem-highlight">That is proof of value. It is not a commercial offer.</p>
             <p>
-              Without an offer, you only get paid when someone remembers you. And you only get paid for your time.
+              Maybe you have one skill and no idea how to package it. Maybe you have several — development, design, strategy, teaching, finance, operations — and cannot explain how they fit together or which ones to lead with. Maybe you have spent years building real expertise across different fields and still cannot describe what you do in a way that makes someone want to buy it.
+            </p>
+            <p>
+              The problem is rarely the capabilities. It is the absence of a clear offer built around a customer and a problem they recognise.
             </p>
           </div>
         </div>
@@ -449,14 +460,14 @@ export default function CampaignPage() {
 
       <section className="inside section-pad" id="inside" aria-labelledby="inside-title">
         <div className="section-kicker">
-          WHAT YOU GET <span>02 / 06</span>
+          WHAT YOU GET <span>02 / 05</span>
         </div>
         <div className="inside-grid">
           <div className="inside-heading">
             <h2 id="inside-title">
               Five things you leave <em>with.</em>
             </h2>
-            <p>Fillable pages with a real example under every exercise, so you are never staring at a blank box.</p>
+            <p>Every exercise has a real example underneath it. You are never staring at a blank box wondering what to write.</p>
           </div>
           <ol className="deliverables-list">
             {workbookItems.map((item, index) => (
@@ -471,17 +482,18 @@ export default function CampaignPage() {
 
       <section className="how-it-works section-pad" id="how-it-works" aria-labelledby="how-title">
         <div className="section-kicker">
-          HOW IT WORKS <span>03 / 06</span>
+          THE PROCESS <span>03 / 05</span>
         </div>
         <div className="how-heading">
           <h2 id="how-title">
-            Do it at your pace. <em>Finish with a real test.</em>
+            From capabilities to offer. <em>In five steps.</em>
           </h2>
+          <p className="how-subhead">The result may be one focused service, several distinct offers, or a single integrated solution built from multiple capabilities. The workbook works for all three.</p>
         </div>
-        <div className="how-steps">
+        <div className="how-steps how-steps-five">
           {howItWorksSteps.map((step) => (
             <article className="how-step" key={step.number}>
-              <span>{step.number}</span>
+              <span className="how-step-word-label">{step.number}</span>
               <h3>{step.title}</h3>
               <p>{step.description}</p>
             </article>
@@ -559,9 +571,9 @@ export default function CampaignPage() {
           FREE 27-PAGE WORKBOOK <span>→</span>
         </div>
         <h2>
-          Turn what you know into an offer <em>a stranger can understand.</em>
+          Turn what you can do into an offer <em>the right customer can buy.</em>
         </h2>
-        <p>Fillable PDF, with an example under every exercise. Print it, or fill it on a laptop.</p>
+        <p>27 pages. Fillable. A real example under every exercise. Print it, or fill it on a laptop.</p>
         <button className="button button-light" type="button" onClick={focusForm}>
           Get the workbook <ArrowUp size={16} aria-hidden="true" />
         </button>
