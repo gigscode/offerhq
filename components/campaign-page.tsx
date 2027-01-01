@@ -17,7 +17,7 @@ const howItWorksSteps = [
   {
     number: 'UNDERSTAND',
     title: 'See what you actually have.',
-    description: 'Map your skills, experience, and the evidence that people already trust what you do. Many people underestimate this step — and undervalue themselves because of it.',
+    description: 'Map your skills, experience, and the evidence that people already trust what you do. Many people underestimate this step and undervalue themselves because of it.',
   },
   {
     number: 'CONNECT',
@@ -50,7 +50,7 @@ const questions = [
   {
     question: 'Do I need existing paying clients to use this?',
     answer:
-      'Not necessarily. The workbook is most useful when you have some experience, a skill, or evidence that people value what you do — even if that is just referrals, unpaid work people found genuinely helpful, or a job where others rely on your judgement. If you have no marketable experience yet, this is probably not the right starting point.',
+      'Not necessarily. The workbook is most useful when you have some experience, a skill, or evidence that people value what you do. Even referrals, unpaid work people found genuinely helpful, or a job where others rely on your judgement all count. If you have no marketable experience yet, this is probably not the right starting point.',
   },
   {
     question: 'Do I need AI?',
@@ -329,8 +329,8 @@ export default function CampaignPage() {
                   <span className="small-label">WANT DIRECT HELP?</span>
                   <h3>Build your offer with Olajide.</h3>
                   <p>
-                    If you work through the workbook and still feel stuck — on pricing, on how to describe what you do,
-                    on turning conversations into paying clients — there is a 7 to 14-day engagement where we build
+                    If you work through the workbook and still feel stuck on pricing, on how to describe what you do,
+                    or on turning conversations into paying clients, there is a 7 to 14-day engagement where we build
                     your offer together, 1-on-1.
                   </p>
                   <div className="audit-actions">
@@ -455,7 +455,7 @@ export default function CampaignPage() {
             </p>
             <p className="problem-highlight">That is proof of value. It is not a commercial offer.</p>
             <p>
-              Maybe you have one skill and no idea how to package it. Maybe you have several — development, design, strategy, teaching, finance, operations — and cannot explain how they fit together or which ones to lead with. Maybe you have spent years building real expertise across different fields and still cannot describe what you do in a way that makes someone want to buy it.
+              Maybe you have one skill and no idea how to package it. Maybe you have several (development, design, strategy, teaching, finance, operations) and cannot explain how they fit together or which ones to lead with. Maybe you have spent years building real expertise across different fields and still cannot describe what you do in a way that makes someone want to buy it.
             </p>
             <p>
               The problem is rarely the capabilities. It is the absence of a clear offer built around a customer and a problem they recognise.
@@ -528,7 +528,7 @@ export default function CampaignPage() {
               I learned how offers work <em>the hard way.</em>
             </h2>
             <p>
-              I am Olajide. I am a developer and designer. Over 25 years I have built more than 100 tech products, and
+              I am Olajide. I am a developer and designer. Over 15 years I have built more than 50 tech products, and
               many of them never sold. I did not know how to find the person with the problem, or how to say it
               clearly. I learned that the hard way.
             </p>

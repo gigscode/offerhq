@@ -327,7 +327,7 @@ export default function ApplyForm() {
               rows={3}
               maxLength={1000}
               required
-              placeholder="Be specific — the more honest you are, the better we can help"
+              placeholder="Be specific. The more honest you are, the better we can help"
               value={form.sellingChallenge}
               onChange={(e) => set('sellingChallenge', e.target.value)}
             />

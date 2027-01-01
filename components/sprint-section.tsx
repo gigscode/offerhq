@@ -36,7 +36,7 @@ const processSteps = [
   {
     number: '05',
     title: 'You receive your deliverables',
-    description: 'Your offer documents, one-page offer, and 14-day validation plan — ready to use.',
+    description: 'Your offer documents, one-page offer, and 14-day validation plan. Ready to use.',
   },
 ]
 

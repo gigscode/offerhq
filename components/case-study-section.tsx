@@ -9,12 +9,12 @@ const highlights = [
   {
     number: '02',
     title: 'No offer to show for it',
-    description: 'The combination of skills was there. What was missing was a clear offer — who it was for, what problem it solved, and what the client would receive.',
+    description: 'The combination of skills was there. What was missing was a clear offer: who it was for, what problem it solved, and what the client would receive.',
   },
   {
     number: '03',
     title: 'One integrated solution',
-    description: 'The offer we built brought her capabilities together into a single financial management service for small businesses. Not three separate services — one coherent thing a client could understand and buy.',
+    description: 'The offer we built brought her capabilities together into a single financial management service for small businesses. Not three separate services. One coherent thing a client could understand and buy.',
   },
 ]
 
@@ -30,7 +30,7 @@ export default function CaseStudySection() {
           <h2 id="case-study-title">Her capabilities were there. The offer was not.</h2>
         </div>
         <p className="case-study-summary">
-          An accountant with years on payroll, paying side clients, and a real ability to teach financial concepts to small business owners. Three complementary capabilities — and no offer that brought them together into something a customer could buy.
+          An accountant with years on payroll, paying side clients, and a real ability to teach financial concepts to small business owners. Three complementary capabilities with no offer that brought them together into something a customer could buy.
         </p>
       </div>
       <div className="case-study-steps">
