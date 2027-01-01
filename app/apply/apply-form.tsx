@@ -1,8 +1,13 @@
 'use client'
 
 import { useState } from 'react'
+import { track as vaTrack } from '@vercel/analytics/react'
 import { ArrowRight, ArrowUpRight, Check, LockKeyhole } from 'lucide-react'
 import { isValidEmail } from '@/lib/validation'
+
+function track(event: string, props?: Record<string, string>) {
+  try { vaTrack(event, props) } catch { /* analytics blocked or not loaded */ }
+}
 
 type Currency = 'NGN' | 'USD'
 
@@ -116,6 +121,7 @@ export default function ApplyForm() {
       }
 
       setSubmitted(true)
+      track('sprint_application_completed')
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch {
       setServerError('Something went wrong. Please check your connection and try again.')

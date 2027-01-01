@@ -667,3 +667,8 @@ em { color: #6e3115; font-weight: 400; }
 
 /* Workbook form card description */
 .workbook-card-desc { margin: 4px 0 20px; color: #55535c; font-size: 14px; line-height: 1.6; font-weight: 400; }
+
+/* ── Inline process steps (compact, inside workbook section) ── */
+.process-inline { margin-top: 24px; border-top: 1px solid #dddbd7; padding-top: 16px; display: flex; flex-direction: column; gap: 0; }
+.process-inline-step { margin: 0; padding: 9px 0; border-bottom: 1px solid #f0efeb; color: #37363d; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.process-inline-step:last-child { border-bottom: none; }

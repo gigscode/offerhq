@@ -1,86 +1,72 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { track as vaTrack } from '@vercel/analytics/react'
 import { ArrowRight, ArrowUp, ArrowUpRight, Check, CircleCheck, Copy, Download, ExternalLink, LockKeyhole } from 'lucide-react'
-import CaseStudySection from './case-study-section'
-import SprintSection from './sprint-section'
+import { PRICING, formatPrice } from '@/lib/pricing'
 
-const workbookItems = [
-  'A clear picture of what you can do and where it already creates value for others',
-  'An honest view of where you want to be in twelve months',
-  'Five principles that help you turn capabilities into commercial offers',
-  'A one-page offer built around a real customer and a problem they want solved',
-  'A 14-day plan to put your offer in front of the right people',
+const workbookOutcomes = [
+  'What you can do and where your experience creates value',
+  'Which of your skills can work together as one offer',
+  'Who needs what you can offer and what they are trying to achieve',
+  'How to package and price your offer clearly',
+  'How to test it with potential customers in the next 14 days',
 ]
 
-const howItWorksSteps = [
-  {
-    number: 'UNDERSTAND',
-    title: 'See what you actually have.',
-    description: 'Map your skills, experience, and the evidence that people already trust what you do. Many people underestimate this step and undervalue themselves because of it.',
-  },
-  {
-    number: 'CONNECT',
-    title: 'Find out how your capabilities fit together.',
-    description: 'Sometimes one skill becomes the offer. Sometimes three or four work together to solve a bigger problem better than any single one could. The workbook helps you see both.',
-  },
-  {
-    number: 'POSITION',
-    title: 'Identify the right customer and the real problem.',
-    description: 'An offer is only as clear as the person it is for and the problem it solves. You work out who that is and what they are actually trying to achieve.',
-  },
-  {
-    number: 'PACKAGE',
-    title: 'Define what you offer and what it costs.',
-    description: 'Scope, deliverables, price, and the value the customer receives. This is where your capabilities stop being a CV and start being something a customer can buy.',
-  },
-  {
-    number: 'TEST',
-    title: 'Put it in front of real people.',
-    description: 'Send your one-page offer to five people who already trust you. Real feedback is faster and more useful than perfecting it in private.',
-  },
+const processSteps = [
+  'Understand your capabilities.',
+  'Connect complementary skills.',
+  'Identify customers and problems.',
+  'Package your offer.',
+  'Test it with real people.',
 ]
 
-const questions = [
+const sprintDeliverables = [
+  'Skill and experience assessment',
+  'Target customer definition',
+  'Offer positioning and promise',
+  'Pricing and delivery structure',
+  'One-page offer document',
+  'Sales introduction message',
+  'Practical 14-day offer validation plan',
+  'One consolidated revision round',
+]
+
+const faqItems = [
   {
-    question: 'Is it really free?',
-    answer:
-      'Yes. Enter your first name and email to unlock the instant download right on this page. I will only send you email updates if you tick the optional box on the form.',
+    q: 'Is the workbook free?',
+    a: 'Yes. Enter your first name and email to unlock the download right on this page. I will only send you updates if you tick the optional box on the form.',
   },
   {
-    question: 'Do I need existing paying clients to use this?',
-    answer:
-      'Not necessarily. The workbook is most useful when you have some experience, a skill, or evidence that people value what you do. Even referrals, unpaid work people found genuinely helpful, or a job where others rely on your judgement all count. If you have no marketable experience yet, this is probably not the right starting point.',
+    q: 'Can I combine different skills?',
+    a: 'Yes. The workbook is designed for that situation. It helps you work out which capabilities fit together and how to present them as a clear offer.',
   },
   {
-    question: 'Do I need AI?',
-    answer: 'No. The workbook shows where AI saves you time and where it should not be trusted.',
+    q: 'Can I create more than one offer?',
+    a: 'Yes. Some people end up with one focused service. Others develop separate offers for different customers. The workbook helps you make that decision based on your own situation.',
   },
   {
-    question: 'Can I fill it on my phone?',
-    answer:
-      'Some phone PDF viewers cannot type into fields. You can start right away using the 5-minute mobile summary on the download screen, and open the full 27-page workbook on a laptop or print it when you are ready.',
+    q: 'What does the Sprint include?',
+    a: 'A private 1-on-1 engagement covering skill and experience assessment, target customer definition, offer positioning, pricing structure, a one-page offer document, a sales introduction message, and a 14-day validation plan. One revision round is included. Website development, advertising and other implementation work are separate services, scoped and quoted independently.',
+  },
+  {
+    q: 'What happens after I apply?',
+    a: 'We review every application and respond within a few days. Applying does not create a payment obligation.',
   },
 ]
 
 function isValidEmail(email: string) {
-  const normalized = email.trim()
-  return normalized.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)
+  const v = email.trim()
+  return v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 }
 
-function track(event: string) {
-  window.dispatchEvent(new CustomEvent('campaign-event', { detail: { event } }))
+function track(event: string, props?: Record<string, string>) {
+  try { vaTrack(event, props) } catch { /* analytics blocked or not loaded */ }
 }
 
-// TODO: set NEXT_PUBLIC_WHATSAPP_NUMBER to switch on the WhatsApp audit-call button.
-// Use digits only, international format, no plus sign or spaces (e.g. 2348012345678).
-// Add it to .env.local for local runs, and to the Vercel project env vars for production.
-// Until it is set, the WhatsApp button is hidden and only the LinkedIn link is shown.
 const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, '')
-const whatsappAuditHref = whatsappNumber
-  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-      'Hi Olajide, I just downloaded the workbook and would like details on the 90-Minute Audit Call.',
-    )}`
+const whatsappHref = whatsappNumber
+  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hi Olajide, I just downloaded the workbook and would like to know more about the Offer Development Sprint.')}`
   : ''
 
 export default function CampaignPage() {
@@ -96,94 +82,59 @@ export default function CampaignPage() {
   const firstNameInputRef = useRef<HTMLInputElement>(null)
   const submittedEmailRef = useRef<string>('')
 
+  const ngn = PRICING.NGN
+  const usd = PRICING.USD
+
   function focusForm() {
     setMenuOpen(false)
-    const formElement = document.getElementById('workbook-form')
-    if (formElement) {
-      formElement.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    }
-    window.setTimeout(() => {
-      firstNameInputRef.current?.focus()
-    }, 200)
+    const el = document.getElementById('workbook-form')
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    window.setTimeout(() => firstNameInputRef.current?.focus(), 200)
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
     setError('')
-
     const trimmedName = firstName.trim()
     const trimmedEmail = email.trim()
 
-    if (!trimmedName) {
-      setError('Please enter your first name.')
-      return
-    }
-    if (!isValidEmail(trimmedEmail)) {
-      setError('Please enter a valid email address.')
-      return
-    }
-
-    if (
-      submittedEmailRef.current &&
-      trimmedEmail.toLowerCase() === submittedEmailRef.current
-    ) {
+    if (!trimmedName) { setError('Please enter your first name.'); return }
+    if (!isValidEmail(trimmedEmail)) { setError('Please enter a valid email address.'); return }
+    if (submittedEmailRef.current && trimmedEmail.toLowerCase() === submittedEmailRef.current) {
       setError('We already have this email on file. Your download link is ready above.')
       return
     }
 
+    track('workbook_form_submitted')
     setSaving(true)
 
     try {
       const response = await fetch('/api/workbook', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          firstName: trimmedName,
-          email: trimmedEmail,
-          emailUpdatesConsent,
-        }),
+        body: JSON.stringify({ firstName: trimmedName, email: trimmedEmail, emailUpdatesConsent }),
       })
-
       const result: unknown = await response.json().catch(() => null)
       if (!response.ok) {
         const message =
-          typeof result === 'object' &&
-          result !== null &&
-          'error' in result &&
-          typeof result.error === 'string'
+          typeof result === 'object' && result !== null && 'error' in result && typeof result.error === 'string'
             ? result.error
             : 'We could not unlock the workbook right now. Please try again.'
         throw new Error(message)
       }
-
       const returnedUrl =
-        typeof result === 'object' &&
-        result !== null &&
-        'downloadUrl' in result &&
-        typeof result.downloadUrl === 'string'
-          ? result.downloadUrl
-          : ''
-
-      if (!returnedUrl) {
-        throw new Error('The download link was not returned. Please try again.')
-      }
-
+        typeof result === 'object' && result !== null && 'downloadUrl' in result && typeof result.downloadUrl === 'string'
+          ? result.downloadUrl : ''
+      if (!returnedUrl) throw new Error('The download link was not returned. Please try again.')
       const wasExisting =
-        typeof result === 'object' &&
-        result !== null &&
-        'alreadyRequested' in result &&
-        result.alreadyRequested === true
+        typeof result === 'object' && result !== null && 'alreadyRequested' in result && result.alreadyRequested === true
 
       setAlreadyRequested(wasExisting)
       setDownloadUrl(returnedUrl)
       submittedEmailRef.current = trimmedEmail.toLowerCase()
-      track('Workbook unlocked')
-    } catch (submitError) {
-      setError(
-        submitError instanceof Error
-          ? submitError.message
-          : 'We could not unlock the workbook right now. Please try again.',
-      )
+      track('workbook_unlocked', { returning: wasExisting ? 'true' : 'false' })
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'We could not unlock the workbook right now. Please try again.')
     } finally {
       setSaving(false)
     }
@@ -191,20 +142,18 @@ export default function CampaignPage() {
 
   async function copyDownloadLink() {
     if (!downloadUrl) return
-    const fullUrl = new URL(downloadUrl, window.location.origin).toString()
     try {
-      await navigator.clipboard.writeText(fullUrl)
+      await navigator.clipboard.writeText(new URL(downloadUrl, window.location.origin).toString())
       setCopiedLink(true)
       window.setTimeout(() => setCopiedLink(false), 2500)
-    } catch {
-      setCopiedLink(false)
-    }
+    } catch { setCopiedLink(false) }
   }
 
   return (
     <main>
+      {/* ── Nav ── */}
       <header className="topbar">
-        <a className="wordmark" href="#home" aria-label="Olajide Igbalaye, home">
+        <a className="wordmark" href="#home" aria-label="OfferHQ home">
           OI<span>.</span>
         </a>
         <button
@@ -214,38 +163,22 @@ export default function CampaignPage() {
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
         >
-          <span className="menu-icon" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
+          <span className="menu-icon" aria-hidden="true"><span /><span /><span /></span>
           <span className="menu-toggle-label">{menuOpen ? 'CLOSE' : 'MENU'}</span>
         </button>
         <nav className={menuOpen ? 'nav-links nav-open' : 'nav-links'} aria-label="Main navigation">
-          <a href="#problem" onClick={() => setMenuOpen(false)}>
-            The problem
-          </a>
-          <a href="#inside" onClick={() => setMenuOpen(false)}>
-            What you get
-          </a>
-          <a href="#example" onClick={() => setMenuOpen(false)}>
-            Example
-          </a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>
-            About
-          </a>
-          <a href="#questions" onClick={() => setMenuOpen(false)}>
-            Questions
-          </a>
-          <a href="#sprint" onClick={() => setMenuOpen(false)}>
-            Work with Olajide
-          </a>
+          <a href="#problem" onClick={() => setMenuOpen(false)}>The problem</a>
+          <a href="#workbook" onClick={() => setMenuOpen(false)}>Workbook</a>
+          <a href="#example" onClick={() => setMenuOpen(false)}>Example</a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="#sprint" onClick={() => setMenuOpen(false)}>Work with Olajide</a>
           <button className="nav-cta" type="button" onClick={focusForm}>
             Get the workbook <ArrowUpRight size={15} aria-hidden="true" />
           </button>
         </nav>
       </header>
 
+      {/* ── 1. Hero ── */}
       <section className="hero workbook-hero page-pad" id="home">
         <div className="workbook-hero-grid">
           <div className="workbook-hero-copy">
@@ -253,18 +186,18 @@ export default function CampaignPage() {
               <span className="eyebrow-dot" /> OLAJIDE IGBALAYE <span className="eyebrow-divider">/</span> FREE WORKBOOK
             </div>
             <h1>
-              Your skills are valuable. <span>Help people understand how.</span>
+              People already pay for what you can do. <span>Now build the offer.</span>
             </h1>
             <p className="hero-intro">
-              You may have one strong skill, several complementary abilities, or years of experience across different fields. OfferHQ helps you understand where your capabilities create value and package them into clear offers the right customers can recognise and buy.
+              Whether you have one skill, several complementary abilities or years of experience across different fields, the workbook helps you turn what you can do into clear offers your ideal customers understand and want to buy.
             </p>
             <div className="availability">
               <span className="availability-mark">
                 <CircleCheck size={16} aria-hidden="true" />
               </span>
               <span>
-                <strong>27-page fillable PDF</strong>
-                <small>With a real example under every exercise</small>
+                <strong>Free 27-page workbook</strong>
+                <small>Practical exercises with real examples</small>
               </span>
             </div>
           </div>
@@ -280,14 +213,14 @@ export default function CampaignPage() {
                     <span className="small-label">ALREADY ON FILE</span>
                     <h2>You have been here before.</h2>
                     <p className="workbook-duplicate-note">
-                      This email is already in our records. No problem at all. Your download link is ready below.
+                      This email is already in our records. Your download link is ready below.
                     </p>
                   </>
                 ) : (
                   <>
                     <span className="small-label">INSTANT DOWNLOAD READY</span>
                     <h2>Your workbook is ready.</h2>
-                    <p>Your details are saved. Download your copy below.</p>
+                    <p>Download your copy below.</p>
                   </>
                 )}
                 <div className="workbook-download-actions">
@@ -295,17 +228,12 @@ export default function CampaignPage() {
                     className="button button-dark"
                     href={downloadUrl}
                     download="From-Trapped-Skill-to-Paid-Program-Workbook.pdf"
-                    onClick={() => track('Workbook downloaded')}
+                    onClick={() => track('workbook_downloaded')}
                   >
                     <Download size={17} aria-hidden="true" /> Download the workbook (PDF)
                   </a>
                   <div className="workbook-secondary-links">
-                    <a
-                      className="text-link"
-                      href={downloadUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
+                    <a className="text-link" href={downloadUrl} target="_blank" rel="noreferrer">
                       Open in new tab <ExternalLink size={14} aria-hidden="true" />
                     </a>
                     <button className="copy-link-button" type="button" onClick={copyDownloadLink}>
@@ -314,53 +242,49 @@ export default function CampaignPage() {
                   </div>
                 </div>
                 <div className="workbook-quickstart">
-                  <span className="small-label">START RIGHT HERE ON YOUR PHONE (5-MINUTE VERSION)</span>
+                  <span className="small-label">START ON YOUR PHONE (5-MINUTE VERSION)</span>
                   <h3>You cannot always type into a PDF on a phone. You can still start now.</h3>
                   <div className="quickstart-formula">
                     <span>THE 1-SENTENCE OFFER FORMULA</span>
                     <p>I help [specific person] get [clear result] in [set time] for [clear price].</p>
                   </div>
                   <p className="quickstart-reminder">
-                    Write a rough version in your phone notes first, then read it to a friend who does not do your kind
-                    of work. If they immediately understand what you sell, you are ready for the full 27-page workbook.
+                    Write a rough version in your notes and read it to someone who does not do your kind of work. If they understand what you sell, you are ready for the full workbook.
                   </p>
                 </div>
                 <div className="workbook-audit-card">
                   <span className="small-label">WANT DIRECT HELP?</span>
                   <h3>Build your offer with Olajide.</h3>
                   <p>
-                    If you work through the workbook and still feel stuck on pricing, on how to describe what you do,
-                    or on turning conversations into paying clients, there is a 7 to 14-day engagement where we build
-                    your offer together, 1-on-1.
+                    If you feel stuck on how to describe what you do, price your work, or package your capabilities into something clear, there is a private 7 to 14-day engagement where we do this together.
                   </p>
                   <div className="audit-actions">
                     <a
                       className="button button-dark"
                       href="#sprint"
-                      onClick={() => track('Sprint from download clicked')}
+                      onClick={() => track('sprint_cta_clicked', { source: 'download_card' })}
                     >
                       See the Offer Development Sprint <ArrowUpRight size={15} aria-hidden="true" />
                     </a>
-                    {whatsappAuditHref && (
+                    {whatsappHref ? (
                       <a
                         className="text-link audit-linkedin-link"
-                        href={whatsappAuditHref}
+                        href={whatsappHref}
                         target="_blank"
                         rel="noreferrer"
-                        onClick={() => track('Audit WhatsApp opened')}
+                        onClick={() => track('whatsapp_opened')}
                       >
                         Quick question? Message on WhatsApp <ArrowUpRight size={14} aria-hidden="true" />
                       </a>
-                    )}
-                    {!whatsappAuditHref && (
+                    ) : (
                       <a
                         className="text-link audit-linkedin-link"
                         href="https://www.linkedin.com/in/olajide-igbalaye/"
                         target="_blank"
                         rel="noreferrer"
-                        onClick={() => track('Audit LinkedIn opened')}
+                        onClick={() => track('linkedin_opened')}
                       >
-                        Or message Olajide on LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
+                        Message Olajide on LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
                       </a>
                     )}
                   </div>
@@ -371,9 +295,8 @@ export default function CampaignPage() {
                 <div className="workbook-card-header">
                   <span className="small-label">FREE 27-PAGE WORKBOOK</span>
                   <h2>Get the workbook</h2>
-                  <p className="workbook-card-desc">A practical, fillable workbook to help you interpret your skills and experience, identify the people who need them, and develop an offer you can confidently present.</p>
+                  <p className="workbook-card-desc">Practical exercises to help you understand your capabilities and develop an offer you can confidently present.</p>
                 </div>
-
                 <label className="workbook-field" htmlFor="workbook-first-name">
                   <span>First name</span>
                   <input
@@ -386,13 +309,9 @@ export default function CampaignPage() {
                     required
                     placeholder="Your first name"
                     value={firstName}
-                    onChange={(event) => {
-                      setFirstName(event.target.value)
-                      if (error) setError('')
-                    }}
+                    onChange={(e) => { setFirstName(e.target.value); if (error) setError('') }}
                   />
                 </label>
-
                 <label className="workbook-field" htmlFor="workbook-email">
                   <span>Your email</span>
                   <input
@@ -404,36 +323,24 @@ export default function CampaignPage() {
                     required
                     placeholder="you@example.com"
                     value={email}
-                    onChange={(event) => {
-                      setEmail(event.target.value)
-                      if (error) setError('')
-                    }}
+                    onChange={(e) => { setEmail(e.target.value); if (error) setError('') }}
                   />
                 </label>
-
                 <label className="workbook-consent">
                   <input
                     type="checkbox"
                     checked={emailUpdatesConsent}
-                    onChange={(event) => setEmailUpdatesConsent(event.target.checked)}
+                    onChange={(e) => setEmailUpdatesConsent(e.target.checked)}
                   />
                   <span>Optional: send me occasional updates from Olajide.</span>
                 </label>
-
-                {error && (
-                  <p className="workbook-error" role="alert">
-                    {error}
-                  </p>
-                )}
-
+                {error && <p className="workbook-error" role="alert">{error}</p>}
                 <button className="button button-dark workbook-submit" type="submit" disabled={saving}>
                   {saving ? 'Preparing workbook...' : 'Get the workbook'} <ArrowRight size={17} aria-hidden="true" />
                 </button>
-
                 <p className="workbook-under-button">Free. Print it, or fill it on a laptop.</p>
                 <p className="workbook-privacy-footnote">
-                  <LockKeyhole size={14} aria-hidden="true" /> Your details stay private. Instant download on the next
-                  screen.
+                  <LockKeyhole size={14} aria-hidden="true" /> Your details stay private. Instant download on the next screen.
                 </p>
               </form>
             )}
@@ -441,44 +348,48 @@ export default function CampaignPage() {
         </div>
       </section>
 
+      {/* ── 2. Problem ── */}
       <section className="problem section-pad" id="problem" aria-labelledby="problem-title">
         <div className="section-kicker">
-          THE PROBLEM YOU MAY NOT SEE <span>01 / 05</span>
+          THE PROBLEM <span>01 / 05</span>
         </div>
         <div className="problem-grid">
           <h2 id="problem-title">
-            The work exists. <em>The offer does not.</em>
+            Being good at what you do <em>is not always enough.</em>
           </h2>
           <div className="problem-copy">
             <p>
-              You are good at what you do. People come to you. Some of them pay you. But most of your work comes through people who already know you, and when it stops, so does the income.
+              You may know how to do the work but struggle to explain its value, identify the right customer, or decide how your capabilities fit together into something clear and sellable.
             </p>
-            <p className="problem-highlight">That is proof of value. It is not a commercial offer.</p>
+            <p className="problem-highlight">OfferHQ helps you work through that.</p>
             <p>
-              Maybe you have one skill and no idea how to package it. Maybe you have several (development, design, strategy, teaching, finance, operations) and cannot explain how they fit together or which ones to lead with. Maybe you have spent years building real expertise across different fields and still cannot describe what you do in a way that makes someone want to buy it.
-            </p>
-            <p>
-              The problem is rarely the capabilities. It is the absence of a clear offer built around a customer and a problem they recognise.
+              Whether you have one skill, several complementary abilities or years of experience across different fields, the task is the same: understand what you have, find the right customer, and package it into an offer they can recognise and buy.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="inside section-pad" id="inside" aria-labelledby="inside-title">
+      {/* ── 3. Workbook ── */}
+      <section className="inside section-pad" id="workbook" aria-labelledby="inside-title">
         <div className="section-kicker">
-          WHAT YOU GET <span>02 / 05</span>
+          WHAT YOU WILL WORK OUT <span>02 / 05</span>
         </div>
         <div className="inside-grid">
           <div className="inside-heading">
             <h2 id="inside-title">
-              Five things you leave <em>with.</em>
+              27 pages. <em>Real exercises.</em>
             </h2>
-            <p>Every exercise has a real example underneath it. You are never staring at a blank box wondering what to write.</p>
+            <p>Every exercise has a real example underneath it so you always have something concrete to work from.</p>
+            <div className="process-inline">
+              {processSteps.map((step) => (
+                <p key={step} className="process-inline-step">{step}</p>
+              ))}
+            </div>
           </div>
           <ol className="deliverables-list">
-            {workbookItems.map((item, index) => (
+            {workbookOutcomes.map((item, i) => (
               <li className="deliverable-row" key={item}>
-                <span>0{index + 1}</span>
+                <span>0{i + 1}</span>
                 <p>{item}</p>
               </li>
             ))}
@@ -486,63 +397,70 @@ export default function CampaignPage() {
         </div>
       </section>
 
-      <section className="how-it-works section-pad" id="how-it-works" aria-labelledby="how-title">
+      {/* ── 4. Example ── */}
+      <section className="case-study section-pad" id="example" aria-labelledby="example-title">
         <div className="section-kicker">
-          THE PROCESS <span>03 / 05</span>
+          A REAL EXAMPLE <span>03 / 05</span>
         </div>
-        <div className="how-heading">
-          <h2 id="how-title">
-            From capabilities to offer. <em>In five steps.</em>
-          </h2>
-          <p className="how-subhead">The result may be one focused service, several distinct offers, or a single integrated solution built from multiple capabilities. The workbook works for all three.</p>
+        <div className="case-study-intro">
+          <div>
+            <p className="case-study-label">ANONYMIZED CLIENT STORY</p>
+            <h2 id="example-title">Different capabilities. <em>One valuable solution.</em></h2>
+          </div>
+          <p className="case-study-summary">
+            An accountant with years on payroll, paying side clients, and a real ability to teach financial concepts to small business owners. Three complementary capabilities with no offer that brought them together into something a customer could buy.
+          </p>
         </div>
-        <div className="how-steps how-steps-five">
-          {howItWorksSteps.map((step) => (
-            <article className="how-step" key={step.number}>
-              <span className="how-step-word-label">{step.number}</span>
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-            </article>
-          ))}
+        <div className="case-study-steps">
+          <article className="case-study-step">
+            <span>01</span>
+            <h3>More than one capability</h3>
+            <p>Accounting knowledge, client trust, and the ability to explain complex financial ideas clearly to non-accountants.</p>
+          </article>
+          <article className="case-study-step">
+            <span>02</span>
+            <h3>No offer to show for it</h3>
+            <p>The capabilities were there. What was missing was a clear offer: who it was for, what problem it solved, and what the client would receive.</p>
+          </article>
+          <article className="case-study-step">
+            <span>03</span>
+            <h3>One integrated solution</h3>
+            <p>Those capabilities came together into a single financial management service for small businesses. Not three separate services. One coherent thing a customer could understand and buy.</p>
+          </article>
+        </div>
+        <div className="case-study-footer">
+          <p>The same process applies whether you have one capability to package or several to combine.</p>
+          <a href="#workbook-form" onClick={() => track('workbook_cta_clicked', { source: 'example_section' })}>
+            Get the free workbook <ArrowUp size={15} aria-hidden="true" />
+          </a>
         </div>
       </section>
 
-      <CaseStudySection />
-
+      {/* ── 5. About ── */}
       <section className="about-workbook section-pad" id="about" aria-labelledby="about-title">
         <div className="section-kicker">
-          ABOUT <span>05 / 05</span>
+          ABOUT <span>04 / 05</span>
         </div>
         <div className="about-workbook-grid">
           <figure className="about-portrait">
             <img
               src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Cinematic%20Creator%20Portrait%20with%20Warm%20Rim%20Light-YD6jISnSpNz4i4WuHmEQ7h5hmChwLd.png"
-              alt="Olajide Igbalaye smiling in a black shirt"
+              alt="Olajide Igbalaye"
             />
-            <figcaption>
-              OLAJIDE IGBALAYE <span>·</span> DEVELOPER &amp; DESIGNER
-            </figcaption>
+            <figcaption>OLAJIDE IGBALAYE <span>·</span> DEVELOPER &amp; DESIGNER</figcaption>
           </figure>
           <div className="about-workbook-copy">
             <h2 id="about-title">
               I learned how offers work <em>the hard way.</em>
             </h2>
             <p>
-              I am Olajide. I am a developer and designer. Over 15 years I have built more than 50 tech products, and
-              many of them never sold. I did not know how to find the person with the problem, or how to say it
-              clearly. I learned that the hard way.
+              I am Olajide. I am a developer and designer with over 15 years of experience building products. Many of them never sold because I did not know how to find the right customer or explain the value clearly.
             </p>
             <p>
-              For more than a decade I have also coached and counseled people through stuck seasons. That is the work
-              I bring to this: now I help skilled people identify what they have, find the right customers, and package their work into clear commercial offers.
+              I have also spent over a decade coaching and mentoring people through this. Having valuable capabilities and knowing how to package them commercially are two different things. That is what OfferHQ addresses.
             </p>
             <div className="about-links">
-              <a
-                href="https://www.linkedin.com/in/olajide-igbalaye/"
-                target="_blank"
-                rel="noreferrer"
-                className="under-link"
-              >
+              <a href="https://www.linkedin.com/in/olajide-igbalaye/" target="_blank" rel="noreferrer" className="under-link">
                 LinkedIn <ArrowUpRight size={15} aria-hidden="true" />
               </a>
               <a href="https://jdev-live.vercel.app/" target="_blank" rel="noreferrer" className="under-link">
@@ -553,45 +471,127 @@ export default function CampaignPage() {
         </div>
       </section>
 
+      {/* ── 6. Sprint ── */}
+      <section className="sprint section-pad" id="sprint" aria-labelledby="sprint-title">
+        <div className="section-kicker">
+          PAID SERVICE <span>WORK WITH OLAJIDE</span>
+        </div>
+
+        <div className="sprint-intro">
+          <h2 id="sprint-title">
+            Want help developing <em>your offer?</em>
+          </h2>
+          <p className="sprint-lead">
+            The Offer Development Sprint is a private 7 to 14-day, 1-on-1 engagement for skilled professionals who have experience, evidence of demand, referrals or existing paid work and need help interpreting and packaging their capabilities into a clear commercial offer.
+          </p>
+        </div>
+
+        <div className="sprint-deliverables">
+          <div className="sprint-deliverables-heading">
+            <h3>What you receive</h3>
+            <p>Eight concrete outputs, including one revision round. Website development, advertising and other implementation work are separate services.</p>
+          </div>
+          <ol className="sprint-deliverables-list">
+            {sprintDeliverables.map((item) => (
+              <li key={item}>
+                <span className="sprint-check" aria-hidden="true">
+                  <Check size={14} />
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="sprint-price-cards">
+          <article className="sprint-price-card">
+            <span className="small-label">NIGERIA</span>
+            <div className="sprint-price-amount">
+              <strong>{formatPrice(ngn.foundingPrice, 'NGN')}</strong>
+            </div>
+            <div className="sprint-price-breakdown">
+              <div className="sprint-price-row">
+                <span>To begin (70%)</span>
+                <strong>{formatPrice(ngn.foundingUpfront, 'NGN')}</strong>
+              </div>
+              <div className="sprint-price-row">
+                <span>Before delivery (30%)</span>
+                <strong>{formatPrice(ngn.foundingBalance, 'NGN')}</strong>
+              </div>
+            </div>
+          </article>
+          <article className="sprint-price-card">
+            <span className="small-label">INTERNATIONAL</span>
+            <div className="sprint-price-amount">
+              <strong>{formatPrice(usd.foundingPrice, 'USD')}</strong>
+            </div>
+            <div className="sprint-price-breakdown">
+              <div className="sprint-price-row">
+                <span>To begin (70%)</span>
+                <strong>{formatPrice(usd.foundingUpfront, 'USD')}</strong>
+              </div>
+              <div className="sprint-price-row">
+                <span>Before delivery (30%)</span>
+                <strong>{formatPrice(usd.foundingBalance, 'USD')}</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div className="sprint-closing-cta">
+          <div>
+            <h3>Apply for the Sprint</h3>
+            <p>Applications take about five minutes. We read every one and respond within a few days. Applying does not create a payment obligation.</p>
+          </div>
+          <a
+            className="button button-dark"
+            href="/apply"
+            onClick={() => track('sprint_application_started', { source: 'sprint_section' })}
+          >
+            Apply now <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
+      {/* ── 7. FAQ ── */}
       <section className="faq section-pad" id="questions" aria-labelledby="faq-title">
         <div className="section-kicker">
-          QUESTIONS <span>FAQ</span>
+          QUESTIONS <span>05 / 05</span>
         </div>
         <div className="faq-grid">
           <h2 id="faq-title">Common questions</h2>
           <dl className="faq-list">
-            {questions.map((item) => (
-              <div className="faq-item" key={item.question}>
-                <dt>{item.question}</dt>
-                <dd>{item.answer}</dd>
+            {faqItems.map((item) => (
+              <div className="faq-item" key={item.q}>
+                <dt>{item.q}</dt>
+                <dd>{item.a}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <SprintSection />
-
+      {/* ── Closing CTA ── */}
       <section className="closing page-pad">
-        <div className="closing-mark">
-          FREE 27-PAGE WORKBOOK <span>→</span>
-        </div>
+        <div className="closing-mark">FREE 27-PAGE WORKBOOK <span>→</span></div>
         <h2>
           Turn what you can do into an offer <em>the right customer can buy.</em>
         </h2>
-        <p>27 pages. Fillable. A real example under every exercise. Print it, or fill it on a laptop.</p>
-        <button className="button button-light" type="button" onClick={focusForm}>
+        <p>27 pages. Practical exercises. Real examples.</p>
+        <button
+          className="button button-light"
+          type="button"
+          onClick={() => { track('workbook_cta_clicked', { source: 'closing' }); focusForm() }}
+        >
           Get the workbook <ArrowUp size={16} aria-hidden="true" />
         </button>
       </section>
 
       <footer className="footer">
-        <a className="wordmark" href="#home" aria-label="Olajide Igbalaye, back to top">
-          OI<span>.</span>
-        </a>
+        <a className="wordmark" href="#home" aria-label="OfferHQ, back to top">OI<span>.</span></a>
         <div className="footer-name">
           <strong>Olajide Igbalaye</strong>
-          <span>Free workbook for skilled people</span>
+          <span>OfferHQ</span>
         </div>
         <div className="footer-links">
           <a href="https://www.linkedin.com/in/olajide-igbalaye/" target="_blank" rel="noreferrer">
@@ -600,7 +600,7 @@ export default function CampaignPage() {
           <a href="https://jdev-live.vercel.app/" target="_blank" rel="noreferrer">
             My work <ArrowUpRight size={13} aria-hidden="true" />
           </a>
-          <a href="/apply">
+          <a href="/apply" onClick={() => track('sprint_application_started', { source: 'footer' })}>
             Apply for the Sprint <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </div>
